@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in to SpendSmart</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    main { width: min(480px, 100% - 32px); margin: 9vh auto; padding: 14px; background: var(--cover); border-radius: 22px; }
+    .page { min-height: 0; }
+    form { grid-template-columns: 1fr; margin-top: 20px; }
+    label { font-size: 26px; }
+    label input { font-family: Nunito, system-ui, sans-serif; font-size: 17px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="page">
+    <h1>SpendSmart</h1>
+    <p>Open your money journal. New here? Choose a username and password, then create an account.</p>
+    <form id="loginForm">
+      <label>Username <input id="username" autocomplete="username"></label>
+      <label>Password <input id="password" type="password" autocomplete="current-password"></label>
+      <button class="main" value="login">Log in</button>
+      <button value="signup">Create account</button>
+    </form>
+    <p id="message" class="error"></p>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById("loginForm");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const action = event.submitter?.value || "login"; // which button was pressed
+      const response = await fetch("/api/" + action, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("username").value,
+          password: document.getElementById("password").value
+        })
+      });
+
+      if (response.ok) {
+        location.href = "/";
+      } else {
+        const problem = await response.json();
+        document.getElementById("message").textContent = problem.error;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpendSmart</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@600;700;800;900&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <strong class="logo">SpendSmart</strong>
+    <input id="month" type="month" aria-label="Month">
+    <button id="logout">Log out</button>
+  </header>
+
+  <!-- The coloured tabs that stick out of the notebook -->
+  <nav>
+    <button data-page="today">Today</button>
+    <button data-page="plans">Budgets and goals</button>
+    <button data-page="habits">Habits and expenses</button>
+  </nav>
+
+  <main>
+
+    <!-- SPREAD 1 -->
+    <div class="spread" id="today">
+      <section class="page">
+        <h1 id="title">My journal</h1>
+        <div class="papers">
+          <div class="receipt">
+            <h3 id="receiptTitle">Today’s receipt</h3>
+            <div id="receipt"></div>
+          </div>
+          <div class="sticky">
+            <span id="spentLabel"></span>
+            <strong id="total">₹0</strong>
+            <span id="subtitle"></span>
+          </div>
+        </div>
+        <form id="form">
+          <label class="wide" for="quick">What did you buy?</label>
+          <input id="quick" class="wide" placeholder="momos 80" autocomplete="off">
+          <select id="category" aria-label="Category">
+            <option value="">Guess category</option>
+          </select>
+          <input id="date" type="date" aria-label="Date">
+          <button class="main wide">Stick it in</button>
+        </form>
+        <p id="message" class="error" role="status"></p>
+      </section>
+
+      <section class="page">
+        <div class="row">
+          <h2>My sticker page</h2>
+          <button id="tidy" class="small">Tidy up</button>
+        </div>
+        <p>Bigger sticker, more money spent. Drag them around, or tap one to look inside.</p>
+        <div id="stickers"></div>
+
+        <h2>No-spend challenge</h2>
+        <p id="weekText"></p>
+        <div id="week"></div>
+      </section>
+    </div>
+
+    <!-- SPREAD 2 -->
+    <div class="spread" id="plans">
+      <section class="page">
+        <h2>Budgets</h2>
+        <p>Type a monthly limit and press Enter.</p>
+        <p id="budgetMessage" class="error" role="status"></p>
+        <div id="budgetList"></div>
+      </section>
+
+      <section class="page">
+        <h2>Saving up for</h2>
+        <div id="goalList"></div>
+        <form id="goalForm">
+          <input id="goalName" placeholder="Something new" aria-label="Goal name">
+          <input id="goalTarget" type="number" step="0.01" placeholder="Target amount" aria-label="Target amount">
+          <button class="main wide">Add goal</button>
+        </form>
+        <p id="goalMessage" class="error" role="status"></p>
+      </section>
+    </div>
+
+    <!-- SPREAD 3 -->
+    <div class="spread" id="habits">
+      <section class="page">
+        <h2>What I noticed</h2>
+        <div id="facts"></div>
+        <h3>Spent on each weekday</h3>
+        <div id="weekdays"></div>
+        <h3>Last six months</h3>
+        <div id="months"></div>
+      </section>
+
+      <section class="page">
+        <h2>Every expense</h2>
+        <input id="search" type="search" placeholder="Search by name or category" aria-label="Search expenses">
+        <ul id="list"></ul>
+      </section>
+    </div>
+
+  </main>
+
+  <footer>This journal belongs to <strong id="me"></strong>. Only you can see it.</footer>
+
+  <!-- The note that opens when you tap a sticker or a day -->
+  <dialog id="peek">
+    <h2 id="peekTitle"></h2>
+    <div id="peekList"></div>
+    <button id="peekClose" class="main">Close</button>
+  </dialog>
+
+  <script src="stickers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

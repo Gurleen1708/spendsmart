@@ -1,0 +1,145 @@
+/* Colours used everywhere. Change them here to restyle the journal */
+:root {
+  --ink: #2a2550;
+  --table: #ff9ec4;   /* the pink behind the notebook */
+  --cover: #4b3fa8;   /* the notebook cover */
+  --lines: #dfe6fb;
+  --yellow: #ffd23f;
+  --mint: #7fe0d2;
+  --red: #b3261e;
+
+  --Food: #ff7a3d;
+  --Travel: #23b573;
+  --Shopping: #ff7fae;
+  --Bills: #6cc8ff;
+  --Study: #ffb627;
+  --Health: #f2655a;
+  --Fun: #a98bff;
+  --Other: #b9a88c;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--ink); background: var(--table); font: 700 17px/1.45 Nunito, system-ui, sans-serif; }
+header, nav, main, footer { width: min(1200px, 100% - 32px); margin-inline: auto; }
+
+h1, h2 { font-family: Gaegu, "Comic Sans MS", cursive; line-height: 1; margin: 0; }
+h1 { font-size: clamp(46px, 5.6vw, 70px); }
+h2 { font-size: 38px; }
+h3 { font-size: 19px; font-weight: 900; margin: 24px 0 8px; }
+p { margin: 6px 0 12px; }
+
+/* Buttons and boxes to type in */
+input, select, button { font: inherit; color: inherit; width: 100%; min-height: 48px; padding: 8px 14px; background: white; border: 3px solid var(--ink); border-radius: 12px; }
+button { width: auto; flex: none; cursor: pointer; font-weight: 800; }
+button:active { transform: translateY(2px); }
+.main { background: var(--cover); border-color: var(--cover); color: white; }
+.small { min-height: 40px; padding: 4px 12px; font-size: 15px; border-width: 2px; }
+:focus-visible { outline: 3px solid #0b63ce; outline-offset: 3px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.wide { grid-column: 1 / -1; }
+label { font-family: Gaegu, "Comic Sans MS", cursive; font-size: 30px; line-height: 1; }
+.error { color: var(--red); min-height: 24px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.row span:last-child { flex: none; }
+
+/* Top bar and notebook tabs */
+header { display: flex; align-items: center; gap: 12px; padding: 18px 0; }
+.logo { font-size: 26px; font-weight: 900; margin-right: auto; }
+#month { width: 205px; }
+nav { display: flex; gap: 8px; padding-left: 28px; }
+nav button { border: 0; border-radius: 14px 14px 0 0; padding: 10px 20px; background: var(--yellow); }
+nav button:nth-child(2) { background: var(--mint); }
+nav button:nth-child(3) { background: #ffb38a; }
+nav button.open { padding-bottom: 16px; margin-top: -6px; box-shadow: inset 0 4px 0 var(--ink); }
+
+/* The notebook: a cover with two squared pages */
+.spread { display: none; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px; background: var(--cover); border-radius: 22px; }
+.spread.open { display: grid; animation: turn 0.35s ease-out; transform-origin: 50% 50%; }
+.page { padding: 34px clamp(18px, 3vw, 40px) 26px; border-radius: 12px; min-height: 660px; background: linear-gradient(var(--lines) 1.5px, transparent 1.5px) 0 0 / 26px 26px, linear-gradient(90deg, var(--lines) 1.5px, transparent 1.5px) 0 0 / 26px 26px, white; }
+footer { padding: 20px 0 32px; }
+
+/* Receipt and sticky note */
+.papers { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; margin: 40px 0 34px; }
+.receipt, .sticky { position: relative; padding: 26px 18px 20px; }
+.receipt { background: #fffbe0; box-shadow: 0 6px 0 #e6dca0; transform: rotate(-3deg); }
+.sticky { background: var(--yellow); box-shadow: 0 6px 0 #d9a80d; transform: rotate(3deg); display: grid; gap: 6px; }
+.receipt::before, .sticky::before { content: ""; position: absolute; top: -12px; left: calc(50% - 46px); width: 92px; height: 26px; background: var(--mint); opacity: 0.85; transform: rotate(-4deg); }
+.sticky::before { background: #ff7fae; }
+.receipt h3 { margin: 0 0 8px; padding-bottom: 8px; text-align: center; border-bottom: 2px dashed var(--ink); }
+.receipt .sum { margin-top: 8px; padding-top: 8px; border-top: 2px dashed var(--ink); font-size: 21px; font-weight: 900; }
+#total { font-size: clamp(32px, 3.6vw, 46px); font-weight: 900; line-height: 1.05; }
+
+/* Stickers */
+#stickers { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: 12px 18px; min-height: 270px; margin-bottom: 26px; }
+.sticker { border: 0; background: none; padding: 0; font-size: 15px; font-weight: 900; line-height: 1.25; cursor: grab; touch-action: none; user-select: none; position: relative; }
+.sticker:active { cursor: grabbing; z-index: 2; }
+.sticker svg { display: block; margin: 0 auto 4px; overflow: visible; pointer-events: none; transition: transform 0.15s; }
+.sticker:hover svg { transform: rotate(-5deg) scale(1.05); }
+.sticker.new svg { animation: stick 0.5s ease-out; }
+
+/* No-spend week */
+#week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.day { min-height: 66px; padding: 2px; border-style: dashed; border-radius: 33px; line-height: 1.15; font-size: 16px; }
+.day.star { background: var(--yellow); border-style: solid; }
+.day.later { opacity: 0.6; }
+
+/* Budgets and goals */
+.budget { display: grid; grid-template-columns: 1fr 120px; gap: 4px 14px; align-items: center; margin-bottom: 12px; }
+.budget small, .goal small { display: block; font-size: 15px; }
+.budget input { min-height: 44px; }
+.over small { color: var(--red); font-weight: 900; }
+.track { grid-column: 1 / -1; height: 18px; border: 2.5px solid var(--ink); border-radius: 10px; background: white; overflow: hidden; }
+.track div { height: 100%; transition: width 0.4s; background-image: repeating-linear-gradient(115deg, transparent 0 10px, rgb(255 255 255 / 0.35) 10px 20px); }
+.goal { margin: 18px 0 26px; }
+.goal .track { height: 26px; border-radius: 14px; margin: 6px 0; }
+.controls { display: flex; gap: 8px; margin-top: 8px; }
+
+/* Habits */
+#facts { display: grid; gap: 14px; margin-top: 16px; }
+#facts div { padding: 12px 16px; background: #fffbe0; box-shadow: 0 4px 0 #e6dca0; }
+#facts div:nth-child(even) { background: #e3f8f4; box-shadow: 0 4px 0 #b5e3da; }
+#facts strong { display: block; font-size: 21px; font-weight: 900; }
+.bar { display: grid; grid-template-columns: 44px 1fr; gap: 8px; margin-bottom: 5px; }
+.bar div { display: flex; align-items: center; gap: 8px; }
+.bar i { height: 20px; min-width: 3px; background: repeating-linear-gradient(115deg, #a98bff 0 10px, #c3aeff 10px 20px); }
+
+/* Expense list */
+#search { margin-top: 14px; }
+#list { list-style: none; padding: 0; margin: 10px 0 0; }
+#list li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 2px dashed #c9c4e8; }
+.dot { flex: none; width: 16px; height: 16px; border: 2.5px solid var(--ink); border-radius: 50%; }
+.info { flex: 1; overflow-wrap: anywhere; }
+.info small { display: block; }
+
+/* The pop-up note */
+dialog { width: min(420px, 100% - 32px); max-height: 80vh; overflow: auto; border: 0; padding: 26px; color: var(--ink); background: #fffbe0; border-radius: 6px; }
+dialog::backdrop { background: rgb(42 37 80 / 0.6); }
+dialog .row { padding: 8px 0; border-bottom: 2px dashed #c9c4e8; }
+dialog .main { width: 100%; margin-top: 18px; }
+
+/* Confetti for a finished goal */
+.confetti { position: fixed; top: -20px; width: 12px; height: 18px; z-index: 9; pointer-events: none; animation: fall 2.6s ease-in forwards; }
+
+@keyframes turn { from { opacity: 0; transform: perspective(1600px) rotateY(-14deg); } }
+@keyframes stick { from { transform: scale(2.2) rotate(20deg); opacity: 0; } 70% { transform: scale(0.9); } }
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+
+/* Phones and small windows: one page above the other */
+@media (max-width: 860px) {
+  .spread { grid-template-columns: 1fr; padding: 10px; }
+  .page { min-height: 0; }
+  nav { padding-left: 10px; gap: 5px; }
+  nav button { flex: 1 1 auto; padding: 8px 8px; font-size: 15px; line-height: 1.15; }
+  header { flex-wrap: wrap; }
+}
+@media (max-width: 420px) {
+  .papers { grid-template-columns: 1fr; gap: 34px; padding: 0 14px; }
+  #week { gap: 4px; }
+  .day { font-size: 13px; border-width: 2px; }
+  nav button { font-size: 14px; padding: 8px 6px; }
+  #month { width: 185px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
